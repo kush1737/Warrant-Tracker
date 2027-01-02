@@ -30,7 +30,7 @@ export default function Home() {
 console.log(import.meta.env.VITE_API_URL);
   const fetchProducts = async () => {
     try {
-      const res = await axios.get(`${import.meta.env.VITE_API_URL}/product`, {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/products`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setProducts(res.data || []);
@@ -51,7 +51,7 @@ console.log(import.meta.env.VITE_API_URL);
     e.stopPropagation();
     if (!window.confirm("Are you sure you want to delete this product?")) return;
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL}/product/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL}/products/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       fetchProducts();
