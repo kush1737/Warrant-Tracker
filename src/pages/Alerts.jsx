@@ -39,7 +39,7 @@ export default function Alerts() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    axios.get(`${API_URL}/product`, {
+    axios.get(`${import.meta.env.VITE_API_URL}/product`, {
       headers: { Authorization: `Bearer ${localStorage.getItem("bv_token")}` },
     }).then((res) => setProducts(res.data)).catch(() => {}).finally(() => setLoaded(true));
   }, []);

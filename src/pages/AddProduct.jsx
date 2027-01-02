@@ -81,7 +81,7 @@ export default function AddProduct() {
     if (billFile) payload.append("billFile", billFile);
 
     try {
-      await axios.post(`${API_URL}/product`, payload, {
+      await axios.post(`${import.meta.env.VITE_API_URL}/product`, payload, {
         headers: {
           "Content-Type": "multipart/form-data",
           Authorization: `Bearer ${localStorage.getItem("bv_token")}`,
