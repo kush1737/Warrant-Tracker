@@ -27,7 +27,7 @@ export default function Home() {
   const [filter, setFilter] = useState("all"); // "all" | "active" | "expiring" | "expired"
 
   const token = localStorage.getItem("bv_token");
-
+console.log(import.meta.env.VITE_API_URL);
   const fetchProducts = async () => {
     try {
       const res = await axios.get(`${import.meta.env.VITE_API_URL}/product`, {
