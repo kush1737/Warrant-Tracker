@@ -18,12 +18,12 @@ export function AuthProvider({ children }) {
   };
 
   const login = async (email, password) => {
-    const res = await axios.post(`${API_URL}/login`, { email, password });
+    const res = await axios.post(`${import.meta.env.VITE_API_URL}/login`, { email, password });
     save(res.data.token, res.data.user);
   };
 
   const signup = async (name, email, password) => {
-    const res = await axios.post(`${API_URL}/signup`, { name, email, password });
+    const res = await axios.post(`${import.meta.env.VITE_API_URL}/signup`, { name, email, password });
     save(res.data.token, res.data.user);
   };
 
