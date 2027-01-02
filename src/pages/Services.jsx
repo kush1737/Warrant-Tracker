@@ -24,8 +24,8 @@ export default function Services() {
 
   const load = async () => {
     try {
-      const p = await axios.get("http://localhost:5000/api/product", auth());
-      const s = await axios.get("http://localhost:5000/api/services", auth());
+      const p = await axios.get(`${API_URL}/product`, auth());
+      const s = await axios.get(`${API_URL}/services`, auth());
       setProducts(p.data || []);
       setServices(s.data || []);
     } catch {
@@ -42,7 +42,7 @@ export default function Services() {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this service record?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/services/${id}`, auth());
+      await axios.delete(`${API_URL}/services/${id}`, auth());
       load();
     } catch {
       alert("Failed to delete service record");

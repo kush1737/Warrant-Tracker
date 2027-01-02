@@ -30,7 +30,7 @@ export default function Home() {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/product", {
+      const res = await axios.get(`${API_URL}/product`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setProducts(res.data || []);
@@ -51,7 +51,7 @@ export default function Home() {
     e.stopPropagation();
     if (!window.confirm("Are you sure you want to delete this product?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/product/${id}`, {
+      await axios.delete(`${API_URL}/product/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       fetchProducts();

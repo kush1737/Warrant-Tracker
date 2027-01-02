@@ -8,7 +8,7 @@ export default function Reports() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/product", {
+    axios.get(`${API_URL}/product`, {
       headers: { Authorization: `Bearer ${localStorage.getItem("bv_token")}` },
     }).then((res) => setProducts(res.data)).catch(() => {}).finally(() => setLoaded(true));
   }, []);
